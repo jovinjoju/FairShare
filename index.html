@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairShare — Group Project Workspace</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f5f6fc;
+  color: #242741;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 235px;
+  background: #191b35;
+  color: white;
+  padding: 26px 18px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #7867ed;
+  display: grid;
+  place-items: center;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  color: #a8aecb;
+  margin: 10px 0 35px;
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin: 6px 0;
+  background: transparent;
+  color: #c9cbe3;
+  text-align: left;
+  font-weight: 600;
+}
+
+nav button.active,
+nav button:hover {
+  background: #363958;
+  color: white;
+}
+
+.side-note {
+  margin-top: 40px;
+  border: 1px solid #404361;
+  border-radius: 12px;
+  padding: 15px;
+  color: #bfc3dd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 35px clamp(18px, 4vw, 60px);
+}
+
+.top, .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  color: #6552cf;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -1.7px;
+  margin: 6px 0;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  letter-spacing: -.6px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: #70758d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.primary, .secondary, .danger {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 650;
+}
+
+.primary {
+  background: #6251d6;
+  color: white;
+  border: 0;
+}
+
+.primary:hover {
+  background: #5040bd;
+}
+
+.secondary {
+  background: white;
+  color: #393b58;
+  border: 1px solid #d9dce9;
+}
+
+.danger {
+  background: #fff0f1;
+  color: #b83249;
+  border: 1px solid #f3cbd1;
+}
+
+.hero {
+  margin: 24px 0;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #29234f, #6654d2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.hero h2 {
+  font-size: 29px;
+  margin: 5px 0;
+}
+
+.hero .muted {
+  color: #e2dfff;
+}
+
+.ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ring span {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #4d408e;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.card, .panel {
+  background: white;
+  border: 1px solid #e0e3ef;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 3px 12px #25295108;
+}
+
+.stat-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eeebff;
+  color: #5948c9;
+  font-weight: 750;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 750;
+  margin-top: 9px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  margin: 16px 0;
+}
+
+.task {
+  border: 1px solid #e0e3ef;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  background: white;
+}
+
+.task-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.todo {
+  background: #eef0f6;
+  color: #555f78;
+}
+
+.doing {
+  background: #fff0d5;
+  color: #86530a;
+}
+
+.done {
+  background: #dcf5e9;
+  color: #176843;
+}
+
+.meta {
+  color: #70758d;
+  font-size: 13px;
+}
+
+.late {
+  color: #b83249;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  min-width: 0;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 750;
+  flex-shrink: 0;
+}
+
+.bar {
+  height: 9px;
+  background: #ececf5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: #7161df;
+  border-radius: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.column {
+  background: #eceef7;
+  padding: 13px;
+  border-radius: 14px;
+  min-height: 160px;
+}
+
+.link {
+  background: transparent;
+  border: 0;
+  color: #5845c6;
+  font-weight: 650;
+  padding: 5px;
+}
+
+.link.late {
+  color: #b83249;
+}
+
+.empty {
+  text-align: center;
+  color: #70758d;
+  padding: 25px 12px;
+  line-height: 1.6;
+}
+
+.filters, .actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filters {
+  margin: 18px 0;
+}
+
+input, select {
+  border: 1px solid #d5d8e6;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #252840;
+  background: white;
+  min-width: 0;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #a99bff;
+  border-color: #6251d6;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+dialog {
+  width: min(440px, 94vw);
+  border: 1px solid #dcddea;
+  border-radius: 18px;
+  padding: 24px;
+  color: #242741;
+  box-shadow: 0 20px 70px #171a3533;
+}
+
+dialog::backdrop {
+  background: #171a3566;
+}
+
+form label {
+  display: block;
+  font-weight: 650;
+  margin: 12px 0 5px;
+}
+
+form input, form select {
+  width: 100%;
+}
+
+.actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* COPYRIGHT FOOTER */
+
+.copyright {
+  background: #191b35;
+  color: #c9cbe3;
+  text-align: center;
+  padding: 18px 12px;
+  font-size: 13px;
+  border-top: 3px solid #7867ed;
+  line-height: 1.7;
+}
+
+.copyright strong {
+  color: #c5baff;
+}
+
+@media(max-width: 950px) {
+  .layout, .board {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar {
+    width: 190px;
+  }
+}
+
+@media(max-width: 620px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .subtitle, .side-note {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  nav button {
+    padding: 9px 5px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  main {
+    padding: 18px;
+  }
+
+  .hero {
+    padding: 17px;
+  }
+
+  .ring {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ring span {
+    width: 54px;
+    height: 54px;
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="logo">F</div>
+      FairShare
+    </div>
+
+    <div class="subtitle">
+      STUDENT TEAM WORKSPACE
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="side-note">
+      <strong>Group Project FairShare</strong><br>
+      Plan tasks, manage deadlines and track individual contributions.
+    </div>
+
+  </aside>
+
+  <div class="workspace">
+
+    <main id="main"></main>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="copyright">
+      © <span id="year"></span> FairShare. All Rights Reserved.<br>
+      Designed & Developed by <strong>Jovin Joju</strong>
+    </footer>
+
+  </div>
+
+</div>
+
+<!-- ADD / EDIT TASK -->
+
+<dialog id="taskDialog">
+
+  <form id="taskForm">
+
+    <h2 id="taskFormTitle">Add Task</h2>
+
+    <label for="taskName">Task Name</label>
+    <input
+      id="taskName"
+      required
+      maxlength="100"
+      placeholder="Enter task name"
+    >
+
+    <label for="taskOwner">Assign To</label>
+    <select id="taskOwner" required></select>
+
+    <label for="taskDue">Deadline</label>
+    <input id="taskDue" type="date" required>
+
+    <label for="taskStatus">Status</label>
+    <select id="taskStatus">
+      <option>To do</option>
+      <option>In progress</option>
+      <option>Completed</option>
+    </select>
+
+    <label for="taskWeight">Workload Weight (1–5)</label>
+    <input
+      id="taskWeight"
+      type="number"
+      min="1"
+      max="5"
+      value="3"
+      required
+    >
+
+    <div class="actions">
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="document.getElementById('taskDialog').close()"
+      >
+        Cancel
+      </button>
+
+      <button type="submit" class="primary">
+        Save Task
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+<!-- ADD MEMBER -->
+
+<dialog id="memberDialog">
+
+  <form id="memberForm">
+
+    <h2>Add Team Member</h2>
+
+    <label for="memberName">Member Name</label>
+
+    <input
+      id="memberName"
+      required
+      maxlength="50"
+      placeholder="Enter member name"
+    >
+
+    <div class="actions">
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="document.getElementById('memberDialog').close()"
+      >
+        Cancel
+      </button>
+
+      <button type="submit" class="primary">
+        Add Member
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "fairshare-project-v2";
+
+$("year").textContent = new Date().getFullYear();
+
+const emptyProject = () => ({
+  projectName: "My Group Project",
+  members: [],
+  tasks: []
+});
+
+let data = emptyProject();
+
+let currentPage = "Dashboard";
+let editingTaskId = null;
+
+/* LOAD SAVED DATA */
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem(STORAGE_KEY)
+  );
+
+  if (
+    saved &&
+    Array.isArray(saved.members) &&
+    Array.isArray(saved.tasks)
+  ) {
+    data = saved;
+  }
+
+} catch (error) {
+
+  data = emptyProject();
+
+}
+
+/* SAVE DATA */
+
+function save() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+  } catch (error) {
+
+    alert(
+      "Browser storage is unavailable. Changes may not be saved."
+    );
+
+  }
+
+}
+
+/* TEXT FORMATTING */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+
+}
+
+/* DATE FUNCTIONS */
+
+function dateOffset(days) {
+
+  const date = new Date();
+
+  date.setDate(date.getDate() + days);
+
+  return (
+    date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getDate()).padStart(2, "0")
+  );
+
+}
+
+function formatDate(value) {
+
+  const date = new Date(value + "T12:00:00");
+
+  return date.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+
+}
+
+function isOverdue(task) {
+
+  return (
+    task.status !== "Completed" &&
+    task.due < dateOffset(0)
+  );
+
+}
+
+/* UNIQUE ID */
+
+function createId() {
+
+  return (
+    Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 10)
+  );
+
+}
+
+/* PROJECT PROGRESS */
+
+function getProgress() {
+
+  if (!data.tasks.length) {
+    return 0;
+  }
+
+  const completed = data.tasks.filter(
+    task => task.status === "Completed"
+  ).length;
+
+  return Math.round(
+    completed / data.tasks.length * 100
+  );
+
+}
+
+/* MEMBER SUMMARY */
+
+function getMemberSummary(memberId) {
+
+  const tasks = data.tasks.filter(
+    task => task.owner === memberId
+  );
+
+  const completed = tasks.filter(
+    task => task.status === "Completed"
+  );
+
+  return {
+
+    total: tasks.length,
+
+    completed: completed.length,
+
+    assignedWeight: tasks.reduce(
+      (sum, task) => sum + task.weight,
+      0
+    ),
+
+    completedWeight: completed.reduce(
+      (sum, task) => sum + task.weight,
+      0
+    )
+
+  };
+
+}
+
+function getMemberName(id) {
+
+  const member = data.members.find(
+    m => m.id === id
+  );
+
+  return member ? member.name : "Unassigned";
+
+}
+
+/* MEMBER AVATARS */
+
+const colors = [
+  ["#e4dcff", "#5437ad"],
+  ["#d5ecff", "#235a9e"],
+  ["#ffe1e8", "#a03656"],
+  ["#d5f2e5", "#24684c"],
+  ["#fff0d5", "#86530a"]
+];
+
+function avatar(member) {
+
+  const index = Math.max(
+    0,
+    data.members.findIndex(
+      m => m.id === member.id
+    )
+  );
+
+  const color = colors[index % colors.length];
+
+  const initials = member.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word[0])
+    .join("")
+    .toUpperCase();
+
+  return `
+    <span
+      class="avatar"
+      style="background:${color[0]};color:${color[1]}"
+    >
+      ${escapeHTML(initials)}
+    </span>
+  `;
+
+}
+
+/* NAVIGATION */
+
+function go(page) {
+
+  currentPage = page;
+
+  render();
+
+}
+
+function header(title, description, buttons = "") {
+
+  return `
+
+    <div class="top">
+
+      <div>
+
+        <div class="eyebrow">
+          FairShare Workspace
+        </div>
+
+        <h1>${title}</h1>
+
+        <div class="muted">
+          ${description}
+        </div>
+
+      </div>
+
+      <div class="filters">
+        ${buttons}
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+function renderNavigation() {
+
+  const pages = [
+    "Dashboard",
+    "Task Board",
+    "Team",
+    "Reports",
+    "Settings"
+  ];
+
+  $("navigation").innerHTML = pages.map(
+    page => `
+
+      <button
+        class="${currentPage === page ? "active" : ""}"
+        onclick="go('${page}')"
+      >
+        ${page}
+      </button>
+
+    `
+  ).join("");
+
+}
+
+function render() {
+
+  renderNavigation();
+
+  switch (currentPage) {
+
+    case "Dashboard":
+      renderDashboard();
+      break;
+
+    case "Task Board":
+      renderBoard();
+      break;
+
+    case "Team":
+      renderTeam();
+      break;
+
+    case "Reports":
+      renderReports();
+      break;
+
+    case "Settings":
+      renderSettings();
+      break;
+
+  }
+
+}
+
+/* STATUS BADGE */
+
+function statusBadge(status) {
+
+  const style =
+    status === "Completed" ? "done" :
+    status === "In progress" ? "doing" :
+    "todo";
+
+  return `
+    <span class="badge ${style}">
+      ${status}
+    </span>
+  `;
+
+}
+
+/* TASK CARD */
+
+function taskCard(task) {
+
+  const member = data.members.find(
+    m => m.id === task.owner
+  );
+
+  return `
+
+    <div class="task">
+
+      <div class="row">
+
+        <span class="task-title">
+          ${escapeHTML(task.name)}
+        </span>
+
+        ${statusBadge(task.status)}
+
+      </div>
+
+      <div class="person">
+
+        ${member ? avatar(member) : ""}
+
+        <span>
+          ${escapeHTML(getMemberName(task.owner))}
+        </span>
+
+      </div>
+
+      <div class="meta ${isOverdue(task) ? "late" : ""}">
+
+        Due ${formatDate(task.due)}
+
+        ${isOverdue(task) ? " · Overdue" : ""}
+
+      </div>
+
+      <div class="row" style="margin-top:8px">
+
+        <span class="meta">
+          Weight ${task.weight}/5
+        </span>
+
+        <div>
+
+          <button
+            class="link"
+            onclick="openTask('${task.id}')"
+          >
+            Edit
+          </button>
+
+          <button
+            class="link late"
+            onclick="deleteTask('${task.id}')"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+/* DASHBOARD */
+
+function renderDashboard() {
+
+  const completed = data.tasks.filter(
+    task => task.status === "Completed"
+  ).length;
+
+  const overdue = data.tasks.filter(
+    isOverdue
+  ).length;
+
+  const progress = getProgress();
+
+  const stats = [
+
+    ["T", data.tasks.length, "Total Tasks"],
+
+    ["✓", completed, "Completed"],
+
+    ["M", data.members.length, "Team Members"],
+
+    ["!", overdue, "Overdue Tasks"]
+
+  ];
+
+  $("main").innerHTML =
+
+    header(
+      "Team Dashboard",
+      "Your group project at a glance.",
+      `
+        <button
+          class="primary"
+          onclick="openTask()"
+        >
+          + Add Task
+        </button>
+      `
+    ) +
+
+    `
+
+    <section class="hero">
+
+      <div>
+
+        <div
+          class="eyebrow"
+          style="color:#d5cdff"
+        >
+          Current Project
+        </div>
+
+        <h2>
+          ${escapeHTML(data.projectName)}
+        </h2>
+
+        <div class="muted">
+          Track responsibilities and manage team progress.
+        </div>
+
+      </div>
+
+      <div
+        class="ring"
+        style="background:conic-gradient(
+          #b6f4da ${progress}%,
+          #7770a9 0
+        )"
+      >
+
+        <span>
+          ${progress}%
+        </span>
+
+      </div>
+
+    </section>
+
+    <div class="stats">
+
+      ${stats.map(([icon, value, label]) => `
+
+        <div class="card">
+
+          <span class="stat-icon">
+            ${icon}
+          </span>
+
+          <div class="stat-value">
+            ${value}
+          </div>
+
+          <div class="muted">
+            ${label}
+          </div>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+    <div class="layout">
+
+      <section class="panel">
+
+        <div class="row">
+
+          <h2>Recent Tasks</h2>
+
+          <button
+            class="link"
+            onclick="go('Task Board')"
+          >
+            View Board →
+          </button>
+
+        </div>
+
+        ${data.tasks.length
+
+          ? data.tasks
+              .slice()
+              .reverse()
+              .slice(0, 5)
+              .map(taskCard)
+              .join("")
+
+          : `
+            <div class="empty">
+              No tasks yet.<br>
+              Add team members and create your first task.
+            </div>
+          `
+
+        }
+
+      </section>
+
+      <section class="panel">
+
+        <h2>Team Progress</h2>
+
+        ${data.members.length
+
+          ? data.members.map(member => {
+
+              const summary =
+                getMemberSummary(member.id);
+
+              const percent = summary.total
+
+                ? 100 * summary.completed / summary.total
+
+                : 0;
+
+              return `
+
+                <div class="person">
+
+                  ${avatar(member)}
+
+                  <div style="flex:1;min-width:0">
+
+                    <div class="row">
+
+                      <b>
+                        ${escapeHTML(member.name)}
+                      </b>
+
+                      <small>
+                        ${summary.completed}/${summary.total}
+                      </small>
+
+                    </div>
+
+                    <div class="bar">
+
+                      <i style="width:${percent}%"></i>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              `;
+
+            }).join("")
+
+          : `
+            <div class="empty">
+              No team members yet.
+            </div>
+          `
+
+        }
+
+        <button
+          class="secondary"
+          onclick="go('Team')"
+        >
+          Manage Team
+        </button>
+
+      </section>
+
+    </div>
+
+  `;
+
+}
+
+/* TASK BOARD */
+
+function renderBoard() {
+
+  $("main").innerHTML =
+
+    header(
+      "Task Board",
+      "Organize tasks by their current status.",
+      `
+        <button
+          class="primary"
+          onclick="openTask()"
+        >
+          + Add Task
+        </button>
+      `
+    ) +
+
+    `
+
+    <div class="filters">
+
+      <input
+        id="searchTasks"
+        placeholder="Search tasks or members"
+        oninput="filterBoard(this.value)"
+      >
+
+    </div>
+
+    <div id="boardContent"></div>
+
+  `;
+
+  filterBoard("");
+
+}
+
+function filterBoard(query) {
+
+  const search = query.trim().toLowerCase();
+
+  $("boardContent").innerHTML = `
+
+    <div class="board">
+
+      ${[
+        "To do",
+        "In progress",
+        "Completed"
+      ].map(status => {
+
+        const tasks = data.tasks.filter(task =>
+
+          task.status === status &&
+
+          (
+            task.name + " " +
+            getMemberName(task.owner)
+          ).toLowerCase().includes(search)
+
+        );
+
+        return `
+
+          <section class="column">
+
+            <h3>
+              ${status} · ${tasks.length}
+            </h3>
+
+            ${tasks.length
+
+              ? tasks.map(taskCard).join("")
+
+              : `
+                <div class="empty">
+                  No tasks
+                </div>
+              `
+
+            }
+
+          </section>
+
+        `;
+
+      }).join("")}
+
+    </div>
+
+  `;
+
+}
+
+/* TEAM PAGE */
+
+function renderTeam() {
+
+  $("main").innerHTML =
+
+    header(
+      "Team Members",
+      "Add and manage people in your project.",
+      `
+        <button
+          class="primary"
+          onclick="openMember()"
+        >
+          + Add Member
+        </button>
+      `
+    ) +
+
+    `
+
+    ${data.members.length
+
+      ? `
+
+        <div class="team-grid">
+
+          ${data.members.map(member => {
+
+            const summary =
+              getMemberSummary(member.id);
+
+            return `
+
+              <div class="card">
+
+                <div class="person">
+
+                  ${avatar(member)}
+
+                  <b>
+                    ${escapeHTML(member.name)}
+                  </b>
+
+                </div>
+
+                <div class="muted">
+                  Assigned Tasks: ${summary.total}
+                </div>
+
+                <div class="muted">
+                  Completed Tasks: ${summary.completed}
+                </div>
+
+                <div class="bar">
+
+                  <i
+                    style="width:${
+                      summary.total
+
+                        ? 100 * summary.completed /
+                          summary.total
+
+                        : 0
+                    }%"
+                  ></i>
+
+                </div>
+
+                <button
+                  class="danger"
+                  onclick="removeMember('${member.id}')"
+                >
+                  Remove Member
+                </button>
+
+              </div>
+
+            `;
+
+          }).join("")}
+
+        </div>
+
+      `
+
+      : `
+
+        <div class="panel empty">
+
+          <h2>Build Your Team</h2>
+
+          <p>
+            Add your first group member to get started.
+          </p>
+
+          <button
+            class="primary"
+            onclick="openMember()"
+          >
+            + Add First Member
+          </button>
+
+        </div>
+
+      `
+
+    }
+
+  `;
+
+}
+
+/* CONTRIBUTION REPORT */
+
+function renderReports() {
+
+  const totalWeight = data.tasks
+
+    .filter(
+      task => task.status === "Completed"
+    )
+
+    .reduce(
+      (sum, task) => sum + task.weight,
+      0
+    );
+
+  $("main").innerHTML =
+
+    header(
+      "Contribution Report",
+      "Review completed work for each team member."
+    ) +
+
+    `
+
+    <section class="panel">
+
+      <h2>Individual Contributions</h2>
+
+      <p class="muted">
+        Percentages are based on the workload weights of
+        completed tasks. Task quality and collaboration should
+        also be considered when evaluating contributions.
+      </p>
+
+      ${data.members.length
+
+        ? data.members.map(member => {
+
+            const summary =
+              getMemberSummary(member.id);
+
+            const percentage = totalWeight
+
+              ? Math.round(
+                  summary.completedWeight /
+                  totalWeight * 100
+                )
+
+              : 0;
+
+            return `
+
+              <div style="margin:24px 0">
+
+                <div class="row">
+
+                  <div class="person">
+
+                    ${avatar(member)}
+
+                    <b>
+                      ${escapeHTML(member.name)}
+                    </b>
+
+                  </div>
+
+                  <b>
+                    ${percentage}%
+                  </b>
+
+                </div>
+
+                <div class="bar">
+
+                  <i
+                    style="width:${percentage}%"
+                  ></i>
+
+                </div>
+
+                <div class="muted">
+
+                  ${summary.completed}/${summary.total}
+                  tasks completed ·
+
+                  ${summary.completedWeight}
+                  workload points
+
+                </div>
+
+              </div>
+
+            `;
+
+          }).join("")
+
+        : `
+          <div class="empty">
+            Add members and complete tasks to see reports.
+          </div>
+        `
+
+      }
+
+    </section>
+
+    <section class="panel">
+
+      <h2>Workload Distribution</h2>
+
+      ${data.members.map(member => {
+
+        const summary =
+          getMemberSummary(member.id);
+
+        return `
+
+          <div
+            class="row"
+            style="
+              padding:10px 0;
+              border-bottom:1px solid #eee
+            "
+          >
+
+            <b>
+              ${escapeHTML(member.name)}
+            </b>
+
+            <span>
+              ${summary.assignedWeight} assigned points
+            </span>
+
+          </div>
+
+        `;
+
+      }).join("") ||
+
+      `
+        <div class="empty">
+          No members available.
+        </div>
+      `}
+
+    </section>
+
+  `;
+
+}
+
+/* SETTINGS PAGE */
+
+function renderSettings() {
+
+  $("main").innerHTML =
+
+    header(
+      "Project Settings",
+      "Manage your project information and saved data."
+    ) +
+
+    `
+
+    <section class="panel">
+
+      <h2>Project Name</h2>
+
+      <form id="projectForm">
+
+        <label for="projectName">
+          Name
+        </label>
+
+        <input
+          id="projectName"
+          required
+          maxlength="80"
+          value="${escapeHTML(data.projectName)}"
+        >
+
+        <div class="actions">
+
+          <button
+            class="primary"
+            type="submit"
+          >
+            Save Name
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <section class="panel">
+
+      <h2>Clear Project Data</h2>
+
+      <p class="muted">
+        Remove all members and tasks.
+        This cannot be undone.
+      </p>
+
+      <button
+        class="danger"
+        onclick="clearProject()"
+      >
+        Clear All Members and Tasks
+      </button>
+
+    </section>
+
+    <section class="panel">
+
+      <h2>Storage</h2>
+
+      <p class="muted">
+        Project data is saved in this browser on this device.
+        Members on other devices do not automatically share
+        the same workspace.
+      </p>
+
+    </section>
+
+  `;
+
+  $("projectForm").onsubmit = event => {
+
+    event.preventDefault();
+
+    const name =
+      $("projectName").value.trim();
+
+    if (!name) {
+      return;
+    }
+
+    data.projectName = name;
+
+    save();
+
+    alert("Project name saved.");
+
+  };
+
+}
+
+/* ADD MEMBER */
+
+function openMember() {
+
+  $("memberName").value = "";
+
+  $("memberDialog").showModal();
+
+}
+
+$("memberForm").onsubmit = event => {
+
+  event.preventDefault();
+
+  const name =
+    $("memberName").value.trim();
+
+  if (!name) {
+    return;
+  }
+
+  const exists = data.members.some(
+
+    member =>
+
+      member.name.toLowerCase() ===
+      name.toLowerCase()
+
+  );
+
+  if (exists) {
+
+    alert(
+      "A member with this name already exists."
+    );
+
+    return;
+
+  }
+
+  data.members.push({
+
+    id: createId(),
+
+    name: name
+
+  });
+
+  save();
+
+  $("memberDialog").close();
+
+  render();
+
+};
+
+/* REMOVE MEMBER */
+
+function removeMember(id) {
+
+  const member = data.members.find(
+    m => m.id === id
+  );
+
+  if (!member) {
+    return;
+  }
+
+  const count = data.tasks.filter(
+    task => task.owner === id
+  ).length;
+
+  const confirmed = confirm(
+
+    "Remove " + member.name + "?" +
+
+    (count
+
+      ? "\nTheir " + count +
+        " assigned task(s) will also be deleted."
+
+      : ""
+
+    )
+
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  data.members = data.members.filter(
+    m => m.id !== id
+  );
+
+  data.tasks = data.tasks.filter(
+    task => task.owner !== id
+  );
+
+  save();
+
+  render();
+
+}
+
+/* ADD OR EDIT TASK */
+
+function openTask(id = null) {
+
+  if (!data.members.length) {
+
+    alert(
+      "Add at least one team member first."
+    );
+
+    go("Team");
+
+    openMember();
+
+    return;
+
+  }
+
+  editingTaskId = id;
+
+  const task = data.tasks.find(
+    t => t.id === id
+  );
+
+  $("taskFormTitle").textContent =
+
+    task ? "Edit Task" : "Add Task";
+
+  $("taskName").value =
+
+    task ? task.name : "";
+
+  $("taskOwner").innerHTML =
+
+    data.members.map(member => `
+
+      <option value="${member.id}">
+
+        ${escapeHTML(member.name)}
+
+      </option>
+
+    `).join("");
+
+  $("taskOwner").value =
+
+    task ? task.owner : data.members[0].id;
+
+  $("taskDue").value =
+
+    task ? task.due : dateOffset(3);
+
+  $("taskStatus").value =
+
+    task ? task.status : "To do";
+
+  $("taskWeight").value =
+
+    task ? task.weight : 3;
+
+  $("taskDialog").showModal();
+
+}
+
+/* SAVE TASK */
+
+$("taskForm").onsubmit = event => {
+
+  event.preventDefault();
+
+  const name =
+    $("taskName").value.trim();
+
+  if (!name) {
+    return;
+  }
+
+  const task = {
+
+    id: editingTaskId || createId(),
+
+    name: name,
+
+    owner: $("taskOwner").value,
+
+    due: $("taskDue").value,
+
+    status: $("taskStatus").value,
+
+    weight: Number(
+      $("taskWeight").value
+    )
+
+  };
+
+  if (editingTaskId) {
+
+    data.tasks = data.tasks.map(
+
+      existing =>
+
+        existing.id === editingTaskId
+
+          ? task
+
+          : existing
+
+    );
+
+  } else {
+
+    data.tasks.push(task);
+
+  }
+
+  save();
+
+  $("taskDialog").close();
+
+  editingTaskId = null;
+
+  render();
+
+};
+
+/* DELETE TASK */
+
+function deleteTask(id) {
+
+  const task = data.tasks.find(
+    t => t.id === id
+  );
+
+  if (!task) {
+    return;
+  }
+
+  if (
+    !confirm(
+      "Delete task: " + task.name + "?"
+    )
+  ) {
+    return;
+  }
+
+  data.tasks = data.tasks.filter(
+    t => t.id !== id
+  );
+
+  save();
+
+  render();
+
+}
+
+/* CLEAR ALL DATA */
+
+function clearProject() {
+
+  if (!confirm(
+    "Delete ALL team members and tasks? " +
+    "This cannot be undone."
+  )) {
+    return;
+  }
+
+  data.members = [];
+
+  data.tasks = [];
+
+  save();
+
+  go("Dashboard");
+
+}
+
+/* START WEBSITE */
+
+render();
+
+</script>
+
+</body>
+</html>
